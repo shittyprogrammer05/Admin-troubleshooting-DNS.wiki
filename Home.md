@@ -117,28 +117,39 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 
 ### Couche Applicative (DNS)
 
-#### Outil 4 : Lecture du fichier `/etc/resolv.conf`
-* **Machine et paramètres :** Poste client `direction`, commande `cat /etc/resolv.conf`.
-* **Résultat attendu :** Le fichier doit indiquer l'adresse IP du résolveur DNS (`nameserver 192.168.0.2`).
-* **Résultat obtenu :**
-```text
-[Coller ici l'output de cat /etc/resolv.conf sur direction]
-```
-* **Déduction :** Le client `direction` est correctement configuré pour envoyer ses requêtes DNS au résolveur `192.168.0.2`.
 
 #### Outil 5 : `dig`
-* **Machine et paramètres :** Poste client `direction`, interrogation directe du serveur autoritaire (`dig @192.168.0.3 www.woodytoys.lab`) puis du résolveur (`dig @192.168.0.2 www.woodytoys.lab` et `dig @192.168.0.2 ://google.com`).
-* **Résultat attendu :** Une réponse avec le statut `NOERROR` contenant l'enregistrement `A` correspondant.
-* **Résultat obtenu :**
+* Depuis le pc "direction", on demande au soa, l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.3 www.woodytoys.lab" Toujours depuis le pc "direction", on demande au résolveur l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.2 www.woodytoys.lab". On demande aussi au résolveurl, l'adresse ip de google avec "dig @192.168.0.2 ://google.com".
 
-1. Interrogation directe du serveur autoritaire `soa` (`192.168.0.3`) :
+
+1. Interrogation directe du serveur autoritaire "soa" (192.168.0.3) :
 ```text
 root@direction:/# dig @192.168.0.3 www.woodytoys.lab
+;; communications error to 192.168.0.3#53: timed out
+;; communications error to 192.168.0.3#53: timed out
+
+; <<>> DiG 9.18.28-0ubuntu0.20.04.1-Ubuntu <<>> @192.168.0.3 www.woodytoys.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
 ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64191
 ;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
-...
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 582229a057d9f123010000006b08a3b7fcb5b78836590a1f (good)
+;; QUESTION SECTION:
+;www.woodytoys.lab.		IN	A
+
 ;; ANSWER SECTION:
 www.woodytoys.lab.	86400	IN	A	192.168.0.4
+
+;; Query time: 5 msec
+;; SERVER: 192.168.0.3#53(192.168.0.3) (UDP)
+;; WHEN: Thu Nov 26 21:25:11 UTC 2026
+;; MSG SIZE  rcvd: 90
+
 ```
 
 2. Interrogation du résolveur `resolver` (`192.168.0.2`) :
