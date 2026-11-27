@@ -224,6 +224,8 @@ zone "0.168.192.in-addr.arpa" IN {
 
 ```
 
+Le réseau de woodytoys.lab n'est pas inclus dans les réseaux autorisés pour les requêtes récursives.
+
 
 ## 4. Proposition de solution
 
