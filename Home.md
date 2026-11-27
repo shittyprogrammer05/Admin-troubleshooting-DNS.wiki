@@ -29,11 +29,6 @@
   * **Résultat attendu :** Le nom de domaine devrait être résolu.
   * **Résultat obtenu :** La résolution de nom www.woodytoys.lab échoue, `Temporary failure in name resolution`.
 
-```text
-root@direction:/# ping -c 3 www.woodytoys.lab
-ping: www.woodytoys.lab: Temporary failure in name resolution
-```
-
 <img width="278" height="48" alt="test_ping_internet" src="https://github.com/user-attachments/assets/4e6dbb33-479a-463b-94f0-a215d4aa4faf" />
 
 ---
