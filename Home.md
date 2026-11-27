@@ -189,6 +189,41 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
 
 Tous les pings fonctionnent, le soa répond normalement mais le résolveur refuse de répondre aux requêtes en disant dans la section WARNING,  "recursion requested but not available"
 
+Le fichier /etc/bind/named.conf a quelque chose à dire :
+
+```text
+root@resolver:/# cat /etc/bind/named.conf
+options {
+	directory "/var/cache/bind";
+	allow-recursion {
+			192.168.1.0/24;
+			127.0.0.1/32;
+	};
+	// Configure the IPs to listen on here.
+	listen-on { any; };
+	listen-on-v6 { none; };
+	pid-file "/var/run/named/named.pid";
+	allow-transfer { none; };
+	dnssec-validation no;
+};
+
+zone "." IN {
+    type hint;
+    file "/usr/share/dns/root.hints";
+};
+
+zone "woodytoys.lab" IN {
+	type forward;
+	forwarders{192.168.0.3;};
+};
+
+zone "0.168.192.in-addr.arpa" IN {
+        type forward;
+        forwarders{192.168.0.3;};
+};
+
+```
+
 
 ## 4. Proposition de solution
 
