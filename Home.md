@@ -25,7 +25,7 @@
   3. Démarrer le service DNS sur "resolver" et "soa" avec la commande "named -g".
   4. Vérifier quelle adresse ip, le pc "direction" a reçu, puis tenter d'accéder à un service interne ou externe par son nom de domaine avec la commande "ping www.woodytoys.lab".
 
-  * Le nom de domaine devrait être résolu mais la résolution de nom www.woodytoys.lab échoue.
+*Le nom de domaine devrait être résolu mais la résolution de nom www.woodytoys.lab échoue.
 
 <img width="278" height="48" alt="test_ping_internet" src="https://github.com/user-attachments/assets/4e6dbb33-479a-463b-94f0-a215d4aa4faf" />
 
