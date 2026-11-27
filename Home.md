@@ -61,7 +61,7 @@ Tout est censé fonctionner, les ping arrivent à destination.
 #### Commande : netstat
 Utiliser la commande netstat pour savoir quels programmes utilisent quels protocoles et sur quels ports. On a lancé le service DNS sur les pc "resolver" et "soa", donc on est censés les voir dans le retour de cette commande. 
 
-Sur `resolver` (`192.168.0.2`) :
+Sur resolver (192.168.0.2) :
 ```text
 root@resolver:/# netstat -nltpu
 Active Internet connections (only servers)
@@ -92,7 +92,7 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
 ```
 
-Sur `soa` (`192.168.0.3`) :
+Sur soa (192.168.0.3) :
 ```text
 root@soa:/# netstat -nltpu
 Active Internet connections (only servers)
