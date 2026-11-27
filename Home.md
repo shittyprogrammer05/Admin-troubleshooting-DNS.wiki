@@ -186,10 +186,8 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
 ## 3. Identification et description du problème
 
 * **Synthèse des indices et hypothèse :**
-  1. La connectivité IP (couche 3) et l'écoute des ports DNS 53 TCP/UDP (couche 4) sont fonctionnelles sur l'ensemble des machines.
-  2. Le poste client `direction` (`192.168.0.10`) est correctement configuré pour interroger le résolveur `192.168.0.2`.
-  3. Le serveur autoritaire `soa` (`192.168.0.3`) répond sans erreur aux requêtes sur le domaine `woodytoys.lab`.
-  4. En revanche, `dig`, Wireshark et les logs de `named` montrent que le résolveur `192.168.0.2` rejette les requêtes des clients avec le statut `REFUSED` et le message `recursion requested but not available`.
+
+Tous les pings fonctionnent, le soa répond normalement mais le résolveur refuse de répondre aux requêtes en disant "recursion requested but not available"
 
 
 ## 4. Proposition de solution
