@@ -10,7 +10,7 @@
 ## 1. Bug Report
 
 * **Description du système :**
-  * **Topologie réseau (`woodytoys.lab` - `192.168.0.0/24`) :**
+  * **Topologie réseau (woodytoys.lab - 192.168.0.0/24) :**
     * Passerelle (`router`) : `192.168.0.254`
     * Serveur DHCP (`dhcp`) : `192.168.0.1`
     * Résolveur DNS (`resolver`) : `192.168.0.2`
