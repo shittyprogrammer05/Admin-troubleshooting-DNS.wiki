@@ -35,10 +35,8 @@
 
 ## 2. Collecte des symptômes
 
-Nous procédons à l'investigation couche par couche (Réseau, Transport, Applicative) afin d'isoler l'origine du dysfonctionnement.
 
-### Couche Réseau (IP)
-
+### IP du pc direction
 #### Outil 1 : `ip a`
 * **Machine et paramètres :** Poste client `direction`, commande `ip a`.
 * **Résultat attendu :** L'interface réseau possède une adresse IP valide dans le sous-réseau `192.168.0.0/24` attribuée par le serveur DHCP.
