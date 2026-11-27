@@ -177,25 +177,9 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
 ;; MSG SIZE  rcvd: 80
 ```
 
-* **Déduction :**
-  * Le serveur autoritaire `soa` (`192.168.0.3`) fonctionne correctement et résout la zone interne (`www.woodytoys.lab` -> `192.168.0.4`).
-  * Le résolveur `resolver` (`192.168.0.2`) reçoit bien la requête mais la rejette explicitement avec le code **`status: REFUSED`**, l'avertissement **`WARNING: recursion requested but not available`** et le code étendu **`EDE: 18 (Prohibited)`**. Cela indique que le résolveur refuse d'effectuer la récursion (ou de répondre aux requêtes) pour le client `192.168.0.10`.
+* Le soa fonctionne normalement et trouve l'adresse ip de www.woodytoys.lab (192.168.0.4).
+* Le resolver (192.168.0.2) reçoit la requête mais la refuse. Il refuse de répondre aux requêtes pour le client 192.168.0.10.
 
-#### Outil 6 : Capture réseau `Wireshark`
-* **Lien et paramètres :** Capture sur le lien réseau reliant `switch` et `resolver` (ou `direction`), avec le filtre d'affichage `dns`.
-* **Résultat attendu :** Une trame `Standard query` suivie d'une trame `Standard query response` contenant la réponse IP.
-* **Résultat obtenu :**
-[Glisser-déposer ici la capture d'écran Wireshark montrant la requête DNS et la réponse `Standard query response ... Refused`]
-* **Déduction :** La trace Wireshark confirme au niveau protocolaire que la requête DNS part bien de `192.168.0.10` vers `192.168.0.2` (port 53), et que `192.168.0.2` renvoie immédiatement un paquet DNS avec le drapeau *Reply code: Refused (5)*.
-
-#### Outil 7 : Logs du service DNS (`named -g`)
-* **Machine et paramètres :** Serveur `resolver` (`192.168.0.2`), sortie standard du processus `named -g`.
-* **Résultat attendu :** Traitement normal de la requête récursive du client.
-* **Résultat obtenu :**
-```text
-[Coller ici la ligne de log affichée par named -g sur resolver indiquant que la requête de 192.168.0.10 est refusée / denied]
-```
-* **Déduction :** Les journaux de BIND9 confirment que le démon `named` applique une règle de contrôle d'accès (ACL) qui rejette les requêtes en provenance des clients du réseau local.
 
 ---
 
