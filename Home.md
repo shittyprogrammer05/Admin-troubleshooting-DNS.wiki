@@ -23,16 +23,18 @@
   1. Lancer GNS3 et le fichier de la situation 1 dans la vm fournie pour le cours.
   2. Démarrer le service DHCP sur le pc "dhcp" avec la commande "dhcpd -d".
   3. Démarrer le service DNS sur "resolver" et "soa" avec la commande "named -g".
-  4. Vérifier quelle adresse ip, le pc "direction" a reçu, puis tenter d'accéder à un service interne ou externe par son nom de domaine avec la commande "ping -c 3 www.woodytoys.lab".
+  4. Vérifier quelle adresse ip, le pc "direction" a reçu, puis tenter d'accéder à un service interne ou externe par son nom de domaine avec la commande "ping www.woodytoys.lab".
 
 * **Bug observé (résultat attendu vs résultat obtenu) :**
-  * **Résultat attendu :** Le nom de domaine est résolu en adresse IP et la commande `ping` reçoit des réponses `ICMP Echo Reply`.
-  * **Résultat obtenu :** La résolution de nom échoue immédiatement avec l'erreur `Temporary failure in name resolution`.
+  * **Résultat attendu :** Le nom de domaine devrait être résolu.
+  * **Résultat obtenu :** La résolution de nom www.woodytoys.lab échoue, `Temporary failure in name resolution`.
 
 ```text
 root@direction:/# ping -c 3 www.woodytoys.lab
 ping: www.woodytoys.lab: Temporary failure in name resolution
 ```
+
+<img width="278" height="48" alt="test_ping_internet" src="https://github.com/user-attachments/assets/4e6dbb33-479a-463b-94f0-a215d4aa4faf" />
 
 ---
 
