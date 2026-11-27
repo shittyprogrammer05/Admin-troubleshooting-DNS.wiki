@@ -187,7 +187,7 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
 
 * **Synthèse des indices et hypothèse :**
 
-Tous les pings fonctionnent, le soa répond normalement mais le résolveur refuse de répondre aux requêtes en disant "recursion requested but not available"
+Tous les pings fonctionnent, le soa répond normalement mais le résolveur refuse de répondre aux requêtes en disant dans la section WARNING,  "recursion requested but not available"
 
 
 ## 4. Proposition de solution
