@@ -122,7 +122,7 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 * Depuis le pc "direction", on demande au soa, l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.3 www.woodytoys.lab" Toujours depuis le pc "direction", on demande au résolveur l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.2 www.woodytoys.lab". On demande aussi au résolveurl, l'adresse ip de google avec "dig @192.168.0.2 ://google.com".
 
 
-1. Interrogation directe du serveur autoritaire "soa" (192.168.0.3) :
+1. Interrogation directe du soa (192.168.0.3) :
 ```text
 root@direction:/# dig @192.168.0.3 www.woodytoys.lab
 ;; communications error to 192.168.0.3#53: timed out
@@ -152,9 +152,14 @@ www.woodytoys.lab.	86400	IN	A	192.168.0.4
 
 ```
 
-2. Interrogation du résolveur `resolver` (`192.168.0.2`) :
+2. Interrogation du résolveur (192.168.0.2) :
 ```text
 root@direction:/# dig @192.168.0.2 www.woodytoys.lab
+
+; <<>> DiG 9.18.28-0ubuntu0.20.04.1-Ubuntu <<>> @192.168.0.2 www.woodytoys.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
 ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 33132
 ;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
 ;; WARNING: recursion requested but not available
@@ -165,6 +170,11 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
 ; EDE: 18 (Prohibited)
 ;; QUESTION SECTION:
 ;www.woodytoys.lab.		IN	A
+
+;; Query time: 2 msec
+;; SERVER: 192.168.0.2#53(192.168.0.2) (UDP)
+;; WHEN: Thu Nov 26 21:24:50 UTC 2026
+;; MSG SIZE  rcvd: 80
 ```
 
 * **Déduction :**
