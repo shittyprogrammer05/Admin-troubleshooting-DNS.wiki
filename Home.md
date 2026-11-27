@@ -3,7 +3,7 @@
 * **Auteur(s) :** Mateo Suman
 * **Date :** 27 novembre 2026
 * **Exercice :** Situation 1 
-* **Usage des IAGs :** Utilisation de Gemini (Google) pour l'aide à la prise en main de GNS3, la méthodologie d'investigation couche par couche et la structuration du rapport Markdown. Le compte-rendu complet des échanges est disponible en annexe à la fin de ce document.
+* **Usage des IAGs :** Utilisation de Gemini (Google) pour l'aide à la prise en main de GNS3, la méthodologie d'investigation couche par couche et la structuration du rapport Markdown. Le compte-rendu complet des échanges est disponible en annexe à la fin de ce document. Voici le lien vers la conversation : https://share.google/aimode/0NZXvnO9AZLH4Jerw
 
 ---
 
