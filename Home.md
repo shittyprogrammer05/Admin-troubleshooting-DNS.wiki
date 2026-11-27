@@ -45,7 +45,7 @@
 
 
 #### Outil 2 : `ping`
-* Depuis le pc "direction", essayer de faire un ping vers internet avec la commande "ping 8.8.8.8", vers le résolveur DNS avec la commande "ping 192.168.0.2", vers le serveur soa avec la commande `ping -c 3 192.168.0.3` et vers le serveur web avec "ping 192.168.0.4".
+* Depuis le pc "direction", essayer de faire un ping vers internet avec la commande "ping 8.8.8.8", vers le résolveur DNS avec la commande "ping 192.168.0.2", vers le serveur soa avec la commande "ping -c 3 192.168.0.3" et vers le serveur web avec "ping 192.168.0.4".
 Tout est censé fonctionner, les ping arrivent à destination.
 
 ---
