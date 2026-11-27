@@ -111,7 +111,7 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           579/named           
 ```
 
-* **Déduction :** Les processus `named` sont bien démarrés et à l'écoute sur le port 53 (TCP et UDP) sur leurs adresses IP respectives (`192.168.0.2` et `192.168.0.3`). La couche transport est opérationnelle.
+* Les processus "named" sont bien démarrés et à l'écoute sur le port 53 (TCP et UDP) sur leurs adresses IP respectives (192.168.0.2 et 192.168.0.3).
 
 ---
 
