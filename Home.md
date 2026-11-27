@@ -10,8 +10,6 @@
 ## 1. Bug Report
 
 * **Description du système :**
-  * **Simulateur réseau :** GNS3 exécuté dans la machine virtuelle fournie pour le cours.
-  * **Architecture logicielle :** Conteneurs Docker sous Ubuntu exécutant les services **ISC DHCP** (`dhcpd`) et **BIND9** (`named`).
   * **Topologie réseau (`woodytoys.lab` - `192.168.0.0/24`) :**
     * Passerelle (`router`) : `192.168.0.254`
     * Serveur DHCP (`dhcp`) : `192.168.0.1`
@@ -22,8 +20,8 @@
     * Postes clients (DHCP) : `direction` (`192.168.0.10`) et `atelier`
 
 * **Circonstances et étapes pour reproduire le bug :**
-  1. Ouvrir le projet `Labo-Admin-I-2024-troubleshooting-dns-1.gns3project` dans GNS3 et démarrer tous les nœuds.
-  2. Démarrer le service DHCP sur `dhcp` via la commande `dhcpd -d` (dans `/etc/dhcp/`).
+  1. Lancer GNS3 et le fichier de la situation 1 dans la vm fournie pour le cours.
+  2. Démarrer le service DHCP sur le pc "dhcp" avec la commande "dhcpd -d".
   3. Démarrer le service DNS sur `resolver` et `soa` via la commande `named -g` (dans `/etc/bind/`).
   4. Sur le poste client `direction`, vérifier l'attribution d'une adresse IP par DHCP (`ip a`), puis tenter d'accéder à un service interne ou externe par son nom de domaine via `ping -c 3 www.woodytoys.lab` ou `ping -c 3 ://google.com`.
 
