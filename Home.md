@@ -229,36 +229,51 @@ Le réseau de woodytoys.lab n'est pas inclus dans les réseaux autorisés pour l
 
 ## 4. Proposition de solution
 
-* **Changements effectués :**
-  Sur le résolveur DNS (`resolver` - `192.168.0.2`), nous avons modifié le fichier de configuration `/etc/bind/named.conf.options` afin d'autoriser les requêtes récursives provenant des clients du réseau local (`192.168.0.0/24`). 
+* **Changements à effectués :**
+  Sur le résolveur, modifier le fichier de configuration /etc/bind/named.conf.options afin d'autoriser les requêtes récursives venant des clients du réseau local 192.168.0.0/24. 
 
   Voici la configuration corrigée dans `/etc/bind/named.conf.options` :
 
 ```text
-options {
-        directory "/var/cache/bind";
-
-        allow-query { localhost; 192.168.0.0/24; };
-        allow-recursion { localhost; 192.168.0.0/24; };
-
-        dnssec-validation auto;
-
-        listen-on-v6 { any; };
-};
+	allow-recursion {
+			192.168.0.0/24;
+			127.0.0.1/32;
+	};
 ```
 
-  Une fois le fichier sauvegardé, nous avons relancé le processus `named` sur le serveur `resolver` afin que la nouvelle configuration soit prise en compte.
 
 * **Validation de la résolution :**
-  Pour prouver que le bug est résolu, nous reproduisons depuis le poste client `direction` les tests de résolution et de connectivité qui échouaient initialement :
 
-```bash
 ping -c 3 www.woodytoys.lab
-ping -c 3 ://google.com
+ping -c 3 www.google.com
+
+
+
+Les noms sont résolus et les packets ICMP arrivent à leur destination :    
+
+```text
+root@direction:/# ping -c 3 www.woodytoys.lab
+PING www.woodytoys.lab (192.168.0.4) 56(84) bytes of data.
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=1 ttl=64 time=2.11 ms
+
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=2 ttl=64 time=0.263 ms
+64 bytes from 192.168.0.4 (192.168.0.4): icmp_seq=3 ttl=64 time=0.225 ms
+
+--- www.woodytoys.lab ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2063ms
+rtt min/avg/max/mdev = 0.225/0.865/2.107/0.878 ms
+
 ```
 
-  **Preuve (screenshot) :**
+```text
+root@direction:/# ping -c 3 www.google.com
+PING www.google.com (142.251.154.119) 56(84) bytes of data.
+64 bytes from 142.251.154.119: icmp_seq=1 ttl=127 time=16.2 ms
+64 bytes from 142.251.154.119: icmp_seq=2 ttl=127 time=15.5 ms
+64 bytes from 142.251.154.119: icmp_seq=3 ttl=127 time=15.9 ms
 
-  ![Validation de la résolution DNS sur direction](INSERER_ICI_LE_LIEN_DE_TA_CAPTURE_DECRAN)
+--- www.google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 15.465/15.860/16.171/0.294 ms
 
-  On constate que les noms de domaine internes (`www.woodytoys.lab`) et externes (`://google.com`) sont désormais correctement résolus en adresses IP et que les paquets ICMP reçoivent bien une réponse (`0% packet loss`). Le service DNS est rétabli.
+```
