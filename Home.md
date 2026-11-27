@@ -35,14 +35,14 @@ Le nom de domaine devrait être résolu mais la résolution de nom www.woodytoys
 
 
 ### IP du pc direction
-#### Outil 1 : `ip a`
+#### Commande : `ip a`
 * Vérifier quelle adresse ip, le pc "direction" a reçu avec la commande ip a sur le pc direction. L'adresse donnée par le serveur DHCP, devrait se trouver dans le réseau 192.168.0.0/24. Normalement, elle change à chaque fois qu'on relance le labo.
 * Le client a correctement obtenu sa configuration IP auprès du serveur DHCP.
 
 <img width="322" height="123" alt="Capture d&#39;écran 2026-11-26 205237" src="https://github.com/user-attachments/assets/aac456ed-3256-467d-bda0-d1a6b3dc1460" />
 
 
-#### Outil 2 : `ping`
+#### Commande : `ping`
 * Depuis le pc "direction", essayer de faire un ping vers internet avec la commande "ping 8.8.8.8", vers le résolveur DNS avec la commande "ping 192.168.0.2", vers le serveur soa avec la commande "ping -c 3 192.168.0.3" et vers le serveur web avec "ping 192.168.0.4".
 Tout est censé fonctionner, les ping arrivent à destination.
 
@@ -57,12 +57,9 @@ Tout est censé fonctionner, les ping arrivent à destination.
 
 ---
 
-### Couche Transport (UDP / TCP)
-
-#### Outil 3 : `netstat`
-* **Machines et paramètres :** Serveurs `resolver` (`192.168.0.2`) et `soa` (`192.168.0.3`), commande `netstat -nltpu`.
-* **Résultat attendu :** Le démon `named` doit être en état `LISTEN` sur le port `53` en `TCP` et `UDP` sur l'interface réseau de chaque serveur.
-* **Résultat obtenu :**
+### Serveur DNS et DHCP
+#### Commande : netstat
+Utiliser la commande netstat pour savoir quels programmes utilisent quels protocoles et sur quels ports. On a lancé le service DNS sur les pc "resolver" et "soa", donc on est censés les voir dans le retour de cette commande. 
 
 Sur `resolver` (`192.168.0.2`) :
 ```text
@@ -70,11 +67,29 @@ root@resolver:/# netstat -nltpu
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
 tcp        0      0 192.168.0.2:53          0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 192.168.0.2:53          0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 192.168.0.2:53          0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 192.168.0.2:53          0.0.0.0:*               LISTEN      573/named           
 tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      573/named           
 tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      580/named           
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      573/named           
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      573/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      573/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      573/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      580/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      580/named           
+udp        0      0 192.168.0.2:53          0.0.0.0:*                           580/named           
 udp        0      0 192.168.0.2:53          0.0.0.0:*                           580/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           580/named           
-```
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           580/named           
+udp        0      0 192.168.0.2:53          0.0.0.0:*                           573/named           
+udp        0      0 192.168.0.2:53          0.0.0.0:*                           573/named           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           573/named           ```
 
 Sur `soa` (`192.168.0.3`) :
 ```text
