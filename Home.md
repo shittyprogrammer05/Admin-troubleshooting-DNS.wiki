@@ -48,6 +48,15 @@
 * Depuis le pc "direction", essayer de faire un ping vers internet avec la commande "ping 8.8.8.8", vers le résolveur DNS avec la commande "ping 192.168.0.2", vers le serveur soa avec la commande "ping -c 3 192.168.0.3" et vers le serveur web avec "ping 192.168.0.4".
 Tout est censé fonctionner, les ping arrivent à destination.
 
+<img width="294" height="132" alt="Capture d&#39;écran 2026-11-26 211543" src="https://github.com/user-attachments/assets/1a8e35b5-0754-4085-9eb2-93fcae8a05aa" />
+
+<img width="300" height="107" alt="Capture d&#39;écran 2026-11-26 211641" src="https://github.com/user-attachments/assets/32c5d1ec-a095-4245-abc2-c454ada2e4b0" />
+
+<img width="308" height="107" alt="Capture d&#39;écran 2026-11-26 211713" src="https://github.com/user-attachments/assets/e8f9ff41-638b-47f4-b96b-9667ee49de90" />
+
+<img width="310" height="110" alt="Capture d&#39;écran 2026-11-26 211733" src="https://github.com/user-attachments/assets/2ef4489a-155b-4720-b549-5615271b228f" />
+
+
 ---
 
 ### Couche Transport (UDP / TCP)
