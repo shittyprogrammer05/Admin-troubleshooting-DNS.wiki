@@ -45,10 +45,8 @@
 
 
 #### Outil 2 : `ping`
-* **Machine et paramètres :** Poste client `direction`, commandes `ping -c 3 8.8.8.8`, `ping -c 3 192.168.0.2`, `ping -c 3 192.168.0.3` et `ping -c 3 192.168.0.4`.
-* **Résultat attendu :** Réception de 3 paquets `ICMP Echo Reply` (0 % de perte) pour chaque cible.
-* **Résultat obtenu :** Les 4 cibles répondent sans aucune perte de paquets (100 % de réussite vers Internet `8.8.8.8`, le résolveur `192.168.0.2`, le serveur autoritaire `192.168.0.3` et le serveur web `192.168.0.4`).
-* **Déduction :** La connectivité IP locale et le routage vers Internet fonctionnent parfaitement. Le problème ne se situe pas à la couche réseau.
+* Depuis le pc "direction", essayer de faire un ping vers internet avec la commande "ping 8.8.8.8", vers le résolveur DNS avec la commande "ping 192.168.0.2", vers le serveur soa avec la commande `ping -c 3 192.168.0.3` et vers le serveur web avec "ping 192.168.0.4".
+Tout est censé fonctionner, les ping arrivent à destination.
 
 ---
 
