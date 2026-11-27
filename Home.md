@@ -118,7 +118,7 @@ udp        0      0 127.0.0.1:53            0.0.0.0:*                           
 ### Couche Applicative (DNS)
 
 
-#### Outil 5 : `dig`
+#### Commande : dig
 * Depuis le pc "direction", on demande au soa, l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.3 www.woodytoys.lab" Toujours depuis le pc "direction", on demande au résolveur l'adresse ip du site "www.woodytoys.lab" avec la commande "dig @192.168.0.2 www.woodytoys.lab". On demande aussi au résolveurl, l'adresse ip de google avec "dig @192.168.0.2 ://google.com".
 
 
