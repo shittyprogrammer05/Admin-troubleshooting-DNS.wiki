@@ -41,7 +41,7 @@
 * **Machine et paramètres :** Poste client `direction`, commande `ip a`.
 * **Résultat attendu :** L'interface réseau possède une adresse IP valide dans le sous-réseau `192.168.0.0/24` attribuée par le serveur DHCP.
 * **Résultat obtenu :** L'interface dispose bien de l'adresse `192.168.0.10/24`.
-* **Déduction :** Le client a correctement obtenu sa configuration IP auprès du serveur DHCP.
+* - Le client a correctement obtenu sa configuration IP auprès du serveur DHCP.
 
 #### Outil 2 : `ping`
 * **Machine et paramètres :** Poste client `direction`, commandes `ping -c 3 8.8.8.8`, `ping -c 3 192.168.0.2`, `ping -c 3 192.168.0.3` et `ping -c 3 192.168.0.4`.
