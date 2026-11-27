@@ -38,10 +38,11 @@
 
 ### IP du pc direction
 #### Outil 1 : `ip a`
-* **Machine et paramètres :** Poste client `direction`, commande `ip a`.
-* **Résultat attendu :** L'interface réseau possède une adresse IP valide dans le sous-réseau `192.168.0.0/24` attribuée par le serveur DHCP.
-* **Résultat obtenu :** L'interface dispose bien de l'adresse `192.168.0.10/24`.
-* - Le client a correctement obtenu sa configuration IP auprès du serveur DHCP.
+* Vérifier quelle adresse ip, le pc "direction" a reçu avec la commande ip a sur le pc direction. L'adresse donnée par le serveur DHCP, devrait se trouver dans le réseau 192.168.0.0/24. Normalement, elle change à chaque fois qu'on relance le labo.
+* Le client a correctement obtenu sa configuration IP auprès du serveur DHCP.
+
+<img width="322" height="123" alt="Capture d&#39;écran 2026-11-26 205237" src="https://github.com/user-attachments/assets/aac456ed-3256-467d-bda0-d1a6b3dc1460" />
+
 
 #### Outil 2 : `ping`
 * **Machine et paramètres :** Poste client `direction`, commandes `ping -c 3 8.8.8.8`, `ping -c 3 192.168.0.2`, `ping -c 3 192.168.0.3` et `ping -c 3 192.168.0.4`.
