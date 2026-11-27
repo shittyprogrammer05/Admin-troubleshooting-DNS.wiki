@@ -11,13 +11,13 @@
 
 * **Description du système :**
   * **Topologie réseau (woodytoys.lab - 192.168.0.0/24) :**
-    * Passerelle (`router`) : `192.168.0.254`
-    * Serveur DHCP (`dhcp`) : `192.168.0.1`
-    * Résolveur DNS (`resolver`) : `192.168.0.2`
-    * Serveur DNS autoritaire (`soa`) : `192.168.0.3`
-    * Serveur Web (`www`) : `192.168.0.4`
-    * Serveur Mail (`mail`) : `192.168.0.5`
-    * Postes clients (DHCP) : `direction` (`192.168.0.10`) et `atelier`
+    * Passerelle (router) : 192.168.0.254
+    * Serveur DHCP (dhcp) : 192.168.0.1
+    * Résolveur DNS (resolver) : 192.168.0.2
+    * Serveur DNS autoritaire (soa) : 192.168.0.3
+    * Serveur Web (www) : 192.168.0.4
+    * Serveur Mail (mail) : 192.168.0.5
+    * Postes clients (DHCP) : direction` (192.168.0.10) et atelier
 
 * **Circonstances et étapes pour reproduire le bug :**
   1. Lancer GNS3 et le fichier de la situation 1 dans la vm fournie pour le cours.
