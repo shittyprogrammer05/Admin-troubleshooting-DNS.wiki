@@ -22,7 +22,7 @@
 * **Circonstances et étapes pour reproduire le bug :**
   1. Lancer GNS3 et le fichier de la situation 1 dans la vm fournie pour le cours.
   2. Démarrer le service DHCP sur le pc "dhcp" avec la commande "dhcpd -d".
-  3. Démarrer le service DNS sur `resolver` et `soa` via la commande `named -g` (dans `/etc/bind/`).
+  3. Démarrer le service DNS sur "resolver" et "soa" avec la commande "named -g".
   4. Sur le poste client `direction`, vérifier l'attribution d'une adresse IP par DHCP (`ip a`), puis tenter d'accéder à un service interne ou externe par son nom de domaine via `ping -c 3 www.woodytoys.lab` ou `ping -c 3 ://google.com`.
 
 * **Bug observé (résultat attendu vs résultat obtenu) :**
