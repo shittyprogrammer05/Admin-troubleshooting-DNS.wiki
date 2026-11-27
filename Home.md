@@ -98,9 +98,16 @@ root@soa:/# netstat -nltpu
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
 tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      579/named           
+tcp        0      0 127.0.0.1:953           0.0.0.0:*               LISTEN      579/named           
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      579/named           
 tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      579/named           
 tcp        0      0 192.168.0.3:53          0.0.0.0:*               LISTEN      579/named           
+tcp        0      0 192.168.0.3:53          0.0.0.0:*               LISTEN      579/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      579/named           
+tcp6       0      0 ::1:953                 :::*                    LISTEN      579/named           
 udp        0      0 192.168.0.3:53          0.0.0.0:*                           579/named           
+udp        0      0 192.168.0.3:53          0.0.0.0:*                           579/named           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           579/named           
 udp        0      0 127.0.0.1:53            0.0.0.0:*                           579/named           
 ```
 
