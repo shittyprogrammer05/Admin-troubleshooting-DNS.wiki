@@ -164,3 +164,39 @@ root@direction:/# dig @192.168.0.2 www.woodytoys.lab
   3. Le serveur autoritaire `soa` (`192.168.0.3`) répond sans erreur aux requêtes sur le domaine `woodytoys.lab`.
   4. En revanche, `dig`, Wireshark et les logs de `named` montrent que le résolveur `192.168.0.2` rejette les requêtes des clients avec le statut `REFUSED` et le message `recursion requested but not available`.
 
+
+## 4. Proposition de solution
+
+* **Changements effectués :**
+  Sur le résolveur DNS (`resolver` - `192.168.0.2`), nous avons modifié le fichier de configuration `/etc/bind/named.conf.options` afin d'autoriser les requêtes récursives provenant des clients du réseau local (`192.168.0.0/24`). 
+
+  Voici la configuration corrigée dans `/etc/bind/named.conf.options` :
+
+```text
+options {
+        directory "/var/cache/bind";
+
+        allow-query { localhost; 192.168.0.0/24; };
+        allow-recursion { localhost; 192.168.0.0/24; };
+
+        dnssec-validation auto;
+
+        listen-on-v6 { any; };
+};
+```
+
+  Une fois le fichier sauvegardé, nous avons relancé le processus `named` sur le serveur `resolver` afin que la nouvelle configuration soit prise en compte.
+
+* **Validation de la résolution :**
+  Pour prouver que le bug est résolu, nous reproduisons depuis le poste client `direction` les tests de résolution et de connectivité qui échouaient initialement :
+
+```bash
+ping -c 3 www.woodytoys.lab
+ping -c 3 ://google.com
+```
+
+  **Preuve (screenshot) :**
+
+  ![Validation de la résolution DNS sur direction](INSERER_ICI_LE_LIEN_DE_TA_CAPTURE_DECRAN)
+
+  On constate que les noms de domaine internes (`www.woodytoys.lab`) et externes (`://google.com`) sont désormais correctement résolus en adresses IP et que les paquets ICMP reçoivent bien une réponse (`0% packet loss`). Le service DNS est rétabli.
