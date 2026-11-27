@@ -23,7 +23,7 @@
   1. Lancer GNS3 et le fichier de la situation 1 dans la vm fournie pour le cours.
   2. Démarrer le service DHCP sur le pc "dhcp" avec la commande "dhcpd -d".
   3. Démarrer le service DNS sur "resolver" et "soa" avec la commande "named -g".
-  4. Sur le poste client `direction`, vérifier l'attribution d'une adresse IP par DHCP (`ip a`), puis tenter d'accéder à un service interne ou externe par son nom de domaine via `ping -c 3 www.woodytoys.lab` ou `ping -c 3 ://google.com`.
+  4. Vérifier quelle adresse ip, le pc "direction" a reçu, puis tenter d'accéder à un service interne ou externe par son nom de domaine avec la commande "ping -c 3 www.woodytoys.lab".
 
 * **Bug observé (résultat attendu vs résultat obtenu) :**
   * **Résultat attendu :** Le nom de domaine est résolu en adresse IP et la commande `ping` reçoit des réponses `ICMP Echo Reply`.
